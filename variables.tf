@@ -6,11 +6,11 @@ variable "region" {
 }
 
 variable "cluster_name" {
-  default = "<Cluster_이름>"  # EKS 클러스터 이름
+  default = "shham-cluster"  # EKS 클러스터 이름
 }
 
 variable "vpc_cidr" {
-  default = "10.0.0.0/16"     # VPC의 CIDR 블록
+  default = "10.14.0.0/16"     # VPC의 CIDR 블록
 }
 
 variable "azs" {
@@ -18,11 +18,11 @@ variable "azs" {
 }
 
 variable "public_subnets" {
-  default = ["10.0.1.0/24", "10.0.2.0/24"]  # 퍼블릭 서브넷 CIDR
+  default = ["10.14.1.0/24", "10.14.2.0/24"]  # 퍼블릭 서브넷 CIDR
 }
 
 variable "private_subnets" {
-  default = ["10.0.3.0/24", "10.0.4.0/24"]  # 프라이빗 서브넷 CIDR
+  default = ["10.14.3.0/24", "10.14.4.0/24"]  # 프라이빗 서브넷 CIDR
 }
 
 variable "cluster_version" {
@@ -45,7 +45,7 @@ variable "node_groups" {
   }))
   default = {
     eks_node_gitops = {
-      name           = "eks_node_gitops00"  # nodegroup 이름 
+      name           = "eks_node_gitops14"  # nodegroup 이름 
       instance_types = ["t3.medium"]
       min_size       = 1
       max_size       = 3
@@ -78,5 +78,5 @@ variable "aws_auth_users" {
 variable "bastion_key_name" {
   description = "The key name of the Key Pair to use for the bastion instance"
   type        = string
-  default     = "<로그인키_이름>"  # bastion login key name
+  default     = "shham-key"  # bastion login key name
 }
